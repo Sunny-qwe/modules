@@ -1,0 +1,48 @@
+#!name=YouTube 增强
+#!desc=去除油管广告 支持后台播放 画中画
+#!author=gholts,Maasea
+#!homepage=https://github.com/gholts/surge/tree/main/modules
+#!icon=https://iili.io/KQ67Yxa.png
+#!arguments=屏蔽上传按钮:true,屏蔽选段按钮:true,blockShorts:true,autoHd:true,blockGames:true,blockVerticalLive:true,jumpAhead:true,blockStore:true,nativeDownload:true
+
+# 由 Egern 模块 IBL3ND/module Egern-YouTube.yaml 转换而来
+# (Egern 的 YAML 格式不能直接导入,这是等价的 Surge 版本)。
+# 转换说明:
+# - Egern 的 rewrites -> [URL Rewrite];respond 200 -> reject-200
+# - respond 404 没有对应的重写动作,改用 [Map Local] 返回真正的 404 空响应
+#   (reject 只会直接断开连接,不会返回 404 状态码)
+# - Egern 的 scriptings -> [Script];每行都带 binary-body-mode=true,
+#   因为 YouTube 返回的是 protobuf 二进制体,不加脚本不会执行
+# - 两条 UDP 屏蔽规则不在模块里,需加到主配置的 rules 中(见文件末尾注释)
+# - MITM 域名中 -redirector*.googlevideo.com 是排除项
+
+[MITM]
+hostname = *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, m.youtube.com, -redirector*.googlevideo.com
+
+[URL Rewrite]
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) url 302 $1$2$3
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext reject-200
+^https://((?:www|m)\.youtube\.com/api/timedtext\?)([^#]+)&tlang=([^&#]+)&([^#]*)(#.*)?$ url 302 https://$1$2&$4&subtype=Translate$5
+^https://((?:www|m)\.youtube\.com/api/timedtext\?)([^#]+)&tlang=([^&#]+)(#.*)?$ url 302 https://$1$2&subtype=Translate$4
+^https://((?:www|m)\.youtube\.com/api/timedtext\?)tlang=([^&#]+)&([^#]*)(#.*)?$ url 302 https://$1$3&subtype=Translate$4
+^https://((?:www|m)\.youtube\.com/api/timedtext\?)tlang=([^&#]+)(#.*)?$ url 302 https://$1subtype=Translate$3
+
+[Map Local]
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad data="" data-type=text status-code=404
+
+[Script]
+youtube.single.ad-break = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-request.js, requires-body=true, binary-body-mode=true, max-size=-1
+youtube.single.download = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/offline\/get_download_action(?:\?.*)?$, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-response.js, requires-body=true, binary-body-mode=true, max-size=-1, argument-json={"nativeDownload":{{{nativeDownload}}}}
+youtube.single.download-player = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-request.js, requires-body=true, binary-body-mode=true, max-size=-1, argument-json={"nativeDownload":{{{nativeDownload}}}}
+youtube.single.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-response.js, requires-body=true, binary-body-mode=true, max-size=-1, argument-json={"blockUpload":{{{屏蔽上传按钮}}},"blockShorts":{{{blockShorts}}},"blockGames":{{{blockGames}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"autoHd":{{{autoHd}}},"blockStore":{{{blockStore}}}}
+youtube.single.ump = type=http-response, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-response.js, requires-body=true, binary-body-mode=true, max-size=-1, argument-json={"blockGames":{{{blockGames}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"autoHd":{{{autoHd}}},"blockStore":{{{blockStore}}}}
+youtube.single.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-request.js, requires-body=true, binary-body-mode=true, max-size=-1
+youtube.single.auto-hd = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-request.js, requires-body=true, binary-body-mode=true, max-size=-1, argument-json={"autoHd":{{{autoHd}}}}
+youtube.single.log-event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/youtube-request.js, requires-body=true, binary-body-mode=true, max-size=-1
+youtube.single.dual-subs = type=http-response, pattern=^https://(?:www|m)\.youtube\.com/api/timedtext(?:\?|$), script-path=https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/YT-CC-ASR-Auto.js, requires-body=true, binary-body-mode=true, max-size=-1
+
+# 以下两条规则加到主配置的 rules 里(模块里放不下 UDP 规则):
+# - AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,UDP)),REJECT
+# - AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,UDP)),REJECT
