@@ -1,0 +1,10 @@
+# 淘宝 — 国内直连（仅补 geolocation-cn 未覆盖的部分）
+# 自建：blackmatrix7 无 Taobao 规则文件；以下 5 条域名经逐条核对不在 geolocation-cn 里
+# （taobao.com、tmall.com、alicdn.com、alimama.com、cainiao.com、1688.com 等主域名已被 geolocation-cn 覆盖）。
+# classical + yaml；Concord 支持 behavior classical + format yaml（provider.rs）。
+payload:
+  - DOMAIN-SUFFIX,mmstat.com
+  - DOMAIN-SUFFIX,tmall.hk
+  - DOMAIN-SUFFIX,aliqin.com
+  - DOMAIN-SUFFIX,alibaba.cn
+  - DOMAIN-SUFFIX,alicdn.net
