@@ -1,0 +1,67 @@
+# NAME: WeCom（企业微信）
+#
+# AUTHOR: Sunny-qwe（规则整理）
+# REPO: https://github.com/Sunny-qwe/modules
+# UPDATED: 2026-12-10
+#
+# 用途：企业微信分流 → 直连。供 mihomoScript-flclash.js 以 rule-provider
+# wecom（type http，behavior classical，format yaml）引用，规则：
+#   RULE-SET,wecom,直连
+#
+# 来源（均已核实）：
+# - 腾讯官方《企业微信域名IP列表》：
+#   https://work.weixin.qq.com/h5app/wework_domain_ip/latest
+#   （镜像 https://res.mail.qq.com/zh_CN/wework_ip/latest.html）
+# - Zscaler《How to restrict WeChat Work login and usage in ZIA》
+#   （wxworklive.com 等会议域名）
+#
+# 注意：其中大部分域名（*.qq.com、qpic.cn、qlogo.cn 等）同时也在
+# geolocation-cn（v2fly tencent 分类）里，已由脚本的
+# RULE-SET,geolocation-cn,直连 覆盖；本文件真正补上的缺口是以下三条，
+# 它们不在 geolocation-cn 里：
+#   cdn-go.cn（微文档 CDN）、cos.ap-guangzhou.myqcloud.com（会议/文档 COS）、
+#   wxworklive.com（企业微信会议/直播）
+#
+# blackmatrix7 / bett-rules 均无 WeCom 规则集（2026-12-10 已查，无此分类），
+# 故自建本文件；有新域名时直接往 payload 里加即可。
+payload:
+  # 主域：官网、管理后台、登录、长连接（gap.）、短连接（i.）、日志上报（oss.）、
+  # 应用消息（agent.）、文档预览（weboffice.）、直播（live.）、会议（conn./api.meeting.）、
+  # 企业邮箱（qqmail./mail.）
+  - DOMAIN-SUFFIX,work.weixin.qq.com
+  # 文件图片前端（szfront/hkfront/shfront/cqfront/tjfront.wxwork.qq.com）
+  - DOMAIN-SUFFIX,wxwork.qq.com
+  # 企业微信 API
+  - DOMAIN-SUFFIX,qyapi.weixin.qq.com
+  # 静态资源 CDN
+  - DOMAIN-SUFFIX,wwcdn.weixin.qq.com
+  # 微信互通文件图片
+  - DOMAIN-SUFFIX,imunion.weixin.qq.com
+  # 微盘
+  - DOMAIN-SUFFIX,drive.weixin.qq.com
+  # 微文档
+  - DOMAIN-SUFFIX,doc.weixin.qq.com
+  # VOIP / 会议
+  - DOMAIN-SUFFIX,aedns.weixin.qq.com
+  # 微信开放授权（企业微信认证页依赖）
+  - DOMAIN-SUFFIX,open.weixin.qq.com
+  # 企业微信会议 / 直播
+  - DOMAIN-SUFFIX,wxworklive.com
+  # 微文档 CDN（tencent-doc.cdn-go.cn 等）——不在 geolocation-cn 里
+  - DOMAIN-SUFFIX,cdn-go.cn
+  # 会议 / 文档 COS 数据中心（广州）——不在 geolocation-cn 里
+  - DOMAIN-SUFFIX,cos.ap-guangzhou.myqcloud.com
+  # 腾讯会议（企业微信会议信令）
+  - DOMAIN-SUFFIX,meeting.tencent.com
+  # 腾讯会议 API（wx.api.wemeet.tencent.com）
+  - DOMAIN-SUFFIX,wemeet.tencent.com
+  # VOIP 语音视频（long./short.open.wecall.qq.com）
+  - DOMAIN-SUFFIX,wecall.qq.com
+  # 文件传输 FTN（sz/sh-btfs-v2.wework.ftn.qq.com）
+  - DOMAIN-SUFFIX,wework.ftn.qq.com
+  # 头像 / 图片 CDN
+  - DOMAIN-SUFFIX,wework.qpic.cn
+  # 头像（p./wx./thirdwx.qlogo.cn）
+  - DOMAIN-SUFFIX,qlogo.cn
+  # 静态资源 CDN
+  - DOMAIN-SUFFIX,rescdn.qqmail.com
