@@ -1,0 +1,15 @@
+# QQ音乐 — 国内直连（主域名；已被 geolocation-cn 覆盖，本文件为双保险，主要用于在代理页面上单独成组显示）
+# 自建：blackmatrix7 无 QQMusic 规则文件；以下 8 条域名为上一批覆盖核对时确认的主域名
+# （逐条核对均在 geolocation-cn 里），来源为腾讯音乐系已知域名。上一批核对清单里另有
+# music.163.com 未收录——那是网易云音乐的域名，不属于 QQ音乐。
+# 脚本里 RULE-SET,geolocation-cn,直连 排在前面，主域名先被它匹配走直连。
+# classical + yaml；Concord 支持 behavior classical + format yaml（provider.rs）。
+payload:
+  - DOMAIN-SUFFIX,y.qq.com
+  - DOMAIN-SUFFIX,qqmusic.qq.com
+  - DOMAIN-SUFFIX,music.qq.com
+  - DOMAIN-SUFFIX,qmusic.qq.com
+  - DOMAIN-SUFFIX,qqmusic.com
+  - DOMAIN-SUFFIX,kg.qq.com
+  - DOMAIN-SUFFIX,kgmusic.qq.com
+  - DOMAIN-SUFFIX,music.tc.qq.com
