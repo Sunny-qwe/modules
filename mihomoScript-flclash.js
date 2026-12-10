@@ -958,42 +958,42 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/kuaishou',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/kuaishou.svg',
   rules: ['RULE-SET,kuaishou,快手']
 }, {
   name: '哔哩哔哩',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/bilibili',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/bilibili.svg',
   rules: ['RULE-SET,bilibili,哔哩哔哩']
 }, {
   name: '微信',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/wechat',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/wechat.svg',
   rules: ['RULE-SET,wechat,微信']
 }, {
   name: '百度',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/baidu',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/baidu.svg',
   rules: ['RULE-SET,baidu,百度']
 }, {
   name: '淘宝',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/taobao',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/taobao.svg',
   rules: ['RULE-SET,taobao,淘宝']
 }, {
   name: '京东',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://upload.wikimedia.org/wikipedia/commons/7/7f/JD_Group_logo.svg',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/JD.svg',
   rules: ['RULE-SET,jingdong,京东']
 }, {
   name: '饿了么',
@@ -1007,14 +1007,14 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://upload.wikimedia.org/wikipedia/commons/7/75/DiDi_Logo.svg',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/DiDi.svg',
   rules: ['RULE-SET,didi,滴滴']
 }, {
   name: '支付宝',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/alipay',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/alipay.svg',
   rules: ['RULE-SET,alipay,支付宝']
 }, {
   name: '12306',
@@ -1028,35 +1028,35 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/neteasecloudmusic',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/neteasecloudmusic.svg',
   rules: ['RULE-SET,neteasemusic,网易云音乐']
 }, {
   name: '抖音',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Douyin_wordmark.svg',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/Douyin.svg',
   rules: ['RULE-SET,douyin,抖音']
 }, {
   name: '小红书',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/xiaohongshu',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/xiaohongshu.svg',
   rules: ['RULE-SET,xiaohongshu,小红书']
 }, {
   name: '微博',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/sinaweibo',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/sinaweibo.svg',
   rules: ['RULE-SET,weibo,微博']
 }, {
   name: '知乎',
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/zhihu',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/zhihu.svg',
   rules: ['RULE-SET,zhihu,知乎']
 }, {
   name: '拼多多',
@@ -1070,7 +1070,7 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: 'https://cdn.simpleicons.org/meituan',
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/meituan.svg',
   rules: ['RULE-SET,meituan,美团']
 }, {
   name: 'QQ音乐',
