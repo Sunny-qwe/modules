@@ -1,0 +1,8 @@
+# 拼多多 — 国内直连（主域名；已被 geolocation-cn 覆盖，本文件为双保险，主要用于在代理页面上单独成组显示）
+# 来源：blackmatrix7/ios_rule_script rule/Clash/Pinduoduo/Pinduoduo.yaml（UPDATED 2025-06-06 09:17:01），
+# 3 条 DOMAIN-SUFFIX 全文照录；脚本里 RULE-SET,geolocation-cn,直连 排在前面，主域名先被它匹配走直连。
+# classical + yaml；Concord 支持 behavior classical + format yaml（provider.rs）。
+payload:
+  - DOMAIN-SUFFIX,pddpic.com
+  - DOMAIN-SUFFIX,pinduoduo.com
+  - DOMAIN-SUFFIX,yangkeduo.com
