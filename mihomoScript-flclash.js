@@ -102,6 +102,32 @@ var ruleOptionsEnable = {
   AdBlock: true,
   // 广告拦截
 
+  // 国内常用软件（自建规则集，走直连；每个应用单独成组，显示在代理页面上）
+  企业微信: true,
+  // 企业微信
+  快手: true,
+  // 快手
+  哔哩哔哩: true,
+  // 哔哩哔哩
+  微信: true,
+  // 微信
+  百度: true,
+  // 百度
+  淘宝: true,
+  // 淘宝
+  京东: true,
+  // 京东
+  饿了么: true,
+  // 饿了么
+  滴滴: true,
+  // 滴滴
+  支付宝: true,
+  // 支付宝
+  '12306': true,
+  // 12306
+  网易云音乐: true,
+  // 网易云音乐
+
   // 地区策略组
   香港: true,
   // 香港地区策略组
@@ -151,31 +177,7 @@ var prefixRules = [
 // 国内直连
 'RULE-SET,geolocation-cn,直连', 'RULE-SET,games_cn,直连',
 // 已包含 steam 下载域名
-'RULE-SET,games_download_cn,直连', 'RULE-SET,synology,直连', 'RULE-SET,nvidia_cn,直连', 'RULE-SET,apple_cn,直连', 'RULE-SET,microsoft_cn,直连', 'RULE-SET,wecom,直连',
-// 企业微信（自建规则集，见 baseRuleProviders.wecom）
-'RULE-SET,kuaishou,直连',
-// 快手（自建规则集，见 baseRuleProviders.kuaishou）
-'RULE-SET,bilibili,直连',
-// 哔哩哔哩（自建规则集，见 baseRuleProviders.bilibili）
-'RULE-SET,wechat,直连',
-// 微信（自建规则集，见 baseRuleProviders.wechat）
-'RULE-SET,baidu,直连',
-// 百度（自建规则集，见 baseRuleProviders.baidu）
-'RULE-SET,taobao,直连',
-// 淘宝（自建规则集，见 baseRuleProviders.taobao）
-'RULE-SET,jingdong,直连',
-// 京东（自建规则集，见 baseRuleProviders.jingdong）
-'RULE-SET,eleme,直连',
-// 饿了么（自建规则集，见 baseRuleProviders.eleme）
-'RULE-SET,didi,直连',
-// 滴滴（自建规则集，见 baseRuleProviders.didi）
-'RULE-SET,alipay,直连',
-// 支付宝（自建规则集，见 baseRuleProviders.alipay）
-'RULE-SET,12306,直连',
-// 12306（自建规则集，见 baseRuleProviders.12306）
-'RULE-SET,neteasemusic,直连',
-// 网易云音乐（自建规则集，见 baseRuleProviders.neteasemusic）
-'DOMAIN,fsend.cn,直连', 'DOMAIN,international-gfe.download.nvidia.com,直连', 'DOMAIN-SUFFIX,ctaiot.com,直连'];
+'RULE-SET,games_download_cn,直连', 'RULE-SET,synology,直连', 'RULE-SET,nvidia_cn,直连', 'RULE-SET,apple_cn,直连', 'RULE-SET,microsoft_cn,直连', 'DOMAIN,fsend.cn,直连', 'DOMAIN,international-gfe.download.nvidia.com,直连', 'DOMAIN-SUFFIX,ctaiot.com,直连'];
 
 // 此处添加自定义节点，填入下方[]内（可选，留空则不生成“自建节点”策略组）
 // 自定义节点不参与节点过滤与 hosts 改写；与订阅节点（标准化后）重名时自动添加“自建-”前缀
@@ -873,6 +875,96 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   },
   icon: "".concat(iconBaseUrl, "AdBlock.svg"),
   rules: ['RULE-SET,category-ads,AdBlock']
+},
+// --- 国内常用软件（自建规则集，见 baseRuleProviders；每项单独成组，默认走直连）---
+// 之前这些规则直接指向“直连”，所以代理页面上看不到它们；改成每应用一个策略组后，
+// 代理页面会出现这 12 个组（默认选中“直连”，分流结果不变），以后想换出口直接在组里点。
+// 注意：geolocation-cn 的规则仍在 prefixRules 里排在前面，主域名先被它匹配走直连，
+// 这里的规则只接住各应用未被 geolocation-cn 覆盖的域名（与之前一致）。
+{
+  name: '企业微信',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,wecom,企业微信']
+}, {
+  name: '快手',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,kuaishou,快手']
+}, {
+  name: '哔哩哔哩',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,bilibili,哔哩哔哩']
+}, {
+  name: '微信',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,wechat,微信']
+}, {
+  name: '百度',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,baidu,百度']
+}, {
+  name: '淘宝',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,taobao,淘宝']
+}, {
+  name: '京东',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,jingdong,京东']
+}, {
+  name: '饿了么',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,eleme,饿了么']
+}, {
+  name: '滴滴',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,didi,滴滴']
+}, {
+  name: '支付宝',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,alipay,支付宝']
+}, {
+  name: '12306',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,12306,12306']
+}, {
+  name: '网易云音乐',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,neteasemusic,网易云音乐']
 }], _toConsumableArray(regionServiceConfigs));
 
 /**
