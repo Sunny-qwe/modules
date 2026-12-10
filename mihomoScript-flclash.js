@@ -151,7 +151,9 @@ var prefixRules = [
 // 国内直连
 'RULE-SET,geolocation-cn,直连', 'RULE-SET,games_cn,直连',
 // 已包含 steam 下载域名
-'RULE-SET,games_download_cn,直连', 'RULE-SET,synology,直连', 'RULE-SET,nvidia_cn,直连', 'RULE-SET,apple_cn,直连', 'RULE-SET,microsoft_cn,直连', 'DOMAIN,fsend.cn,直连', 'DOMAIN,international-gfe.download.nvidia.com,直连', 'DOMAIN-SUFFIX,ctaiot.com,直连'];
+'RULE-SET,games_download_cn,直连', 'RULE-SET,synology,直连', 'RULE-SET,nvidia_cn,直连', 'RULE-SET,apple_cn,直连', 'RULE-SET,microsoft_cn,直连', 'RULE-SET,wecom,直连',
+// 企业微信（自建规则集，见 baseRuleProviders.wecom）
+'DOMAIN,fsend.cn,直连', 'DOMAIN,international-gfe.download.nvidia.com,直连', 'DOMAIN-SUFFIX,ctaiot.com,直连'];
 
 // 此处添加自定义节点，填入下方[]内（可选，留空则不生成“自建节点”策略组）
 // 自定义节点不参与节点过滤与 hosts 改写；与订阅节点（标准化后）重名时自动添加“自建-”前缀
@@ -333,6 +335,18 @@ var baseRuleProviders = {
     url: "".concat(ruleSetBaseUrl, "geosite/microsoft@cn.mrs"),
     path: './ruleset/microsoft@cn.mrs'
   }),
+  // 企业微信（自建规则集，Sunny-qwe/modules/WeCom.yaml，classical + yaml；
+  // 来源：腾讯官方企业微信域名 IP 列表；其中 cdn-go.cn、cos.ap-guangzhou.myqcloud.com、
+  // wxworklive.com 不在 geolocation-cn 里，本文件是唯一覆盖。Concord 支持
+  // behavior classical + format yaml，见 crates/config/src/provider.rs。）
+  wecom: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/WeCom.yaml',
+    path: './ruleset/wecom.yaml'
+  },
   'geolocation-cn': _objectSpread(_objectSpread({}, ruleProviderCommonDomain), {}, {
     url: "".concat(ruleSetBaseUrl, "geosite/geolocation-cn.mrs"),
     path: './ruleset/geolocation-cn.mrs'
