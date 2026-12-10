@@ -127,6 +127,20 @@ var ruleOptionsEnable = {
   // 12306
   网易云音乐: true,
   // 网易云音乐
+  抖音: true,
+  // 抖音
+  小红书: true,
+  // 小红书
+  微博: true,
+  // 微博
+  知乎: true,
+  // 知乎
+  拼多多: true,
+  // 拼多多
+  美团: true,
+  // 美团
+  QQ音乐: true,
+  // QQ音乐
 
   // 地区策略组
   香港: true,
@@ -461,6 +475,57 @@ var baseRuleProviders = {
     interval: 86400,
     url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/NetEaseMusic.yaml',
     path: './ruleset/neteasemusic.yaml'
+  },
+  // 抖音复用脚本已有的 bett douyin provider（geosite/douyin.mrs，约 70 域名，含 huoshan/qishui），
+  // 不另建 DouYin.yaml：再写一个 douyin key 会静默覆盖它，并改动 DNS nameserver-policy 里
+  // 'rule-set:douyin' 的指向，所以这里只加其余 6 个。
+  xiaohongshu: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/XiaoHongShu.yaml',
+    path: './ruleset/xiaohongshu.yaml'
+  },
+  weibo: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/Weibo.yaml',
+    path: './ruleset/weibo.yaml'
+  },
+  zhihu: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/Zhihu.yaml',
+    path: './ruleset/zhihu.yaml'
+  },
+  pinduoduo: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/Pinduoduo.yaml',
+    path: './ruleset/pinduoduo.yaml'
+  },
+  meituan: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/MeiTuan.yaml',
+    path: './ruleset/meituan.yaml'
+  },
+  qqmusic: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/QQMusic.yaml',
+    path: './ruleset/qqmusic.yaml'
   },
   'geolocation-cn': _objectSpread(_objectSpread({}, ruleProviderCommonDomain), {}, {
     url: "".concat(ruleSetBaseUrl, "geosite/geolocation-cn.mrs"),
@@ -965,6 +1030,55 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   defaultSelected: '直连',
   icon: "".concat(iconBaseUrl, "China.svg"),
   rules: ['RULE-SET,neteasemusic,网易云音乐']
+}, {
+  name: '抖音',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,douyin,抖音']
+}, {
+  name: '小红书',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,xiaohongshu,小红书']
+}, {
+  name: '微博',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,weibo,微博']
+}, {
+  name: '知乎',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,zhihu,知乎']
+}, {
+  name: '拼多多',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,pinduoduo,拼多多']
+}, {
+  name: '美团',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,meituan,美团']
+}, {
+  name: 'QQ音乐',
+  baseOption: selectBaseOption,
+  direct: true,
+  defaultSelected: '直连',
+  icon: "".concat(iconBaseUrl, "China.svg"),
+  rules: ['RULE-SET,qqmusic,QQ音乐']
 }], _toConsumableArray(regionServiceConfigs));
 
 /**
