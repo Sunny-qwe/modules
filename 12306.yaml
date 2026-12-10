@@ -1,0 +1,18 @@
+# 12306 — 国内直连（仅补 geolocation-cn 未覆盖的部分）
+# 来源：blackmatrix7/ios_rule_script rule/Clash/12306/12306.yaml（UPDATED 2025-06-06 09:17:30），
+# 本文件只含其中未被 geolocation-cn 覆盖的条目，其余域名已由脚本的 RULE-SET,geolocation-cn,直连 覆盖。
+# classical + yaml；Concord 支持 behavior classical + format yaml（provider.rs）。
+payload:
+  - DOMAIN-SUFFIX,95572.com
+  - DOMAIN-SUFFIX,china-railway.com.cn
+  - DOMAIN-SUFFIX,china-ric.com
+  - DOMAIN-SUFFIX,crct.com
+  - DOMAIN-SUFFIX,cre.cn
+  - DOMAIN-SUFFIX,crecc.com.cn
+  - DOMAIN-SUFFIX,creip.cn
+  - DOMAIN-SUFFIX,crscl.com.cn
+  - DOMAIN-SUFFIX,gzrailway.com.cn
+  - DOMAIN-SUFFIX,nntlj.com
+  - DOMAIN-SUFFIX,peoplerail.com
+  - DOMAIN-SUFFIX,rails.cn
+  - DOMAIN-SUFFIX,tdpress.com
