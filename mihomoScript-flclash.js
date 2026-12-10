@@ -153,6 +153,28 @@ var prefixRules = [
 // 已包含 steam 下载域名
 'RULE-SET,games_download_cn,直连', 'RULE-SET,synology,直连', 'RULE-SET,nvidia_cn,直连', 'RULE-SET,apple_cn,直连', 'RULE-SET,microsoft_cn,直连', 'RULE-SET,wecom,直连',
 // 企业微信（自建规则集，见 baseRuleProviders.wecom）
+'RULE-SET,kuaishou,直连',
+// 快手（自建规则集，见 baseRuleProviders.kuaishou）
+'RULE-SET,bilibili,直连',
+// 哔哩哔哩（自建规则集，见 baseRuleProviders.bilibili）
+'RULE-SET,wechat,直连',
+// 微信（自建规则集，见 baseRuleProviders.wechat）
+'RULE-SET,baidu,直连',
+// 百度（自建规则集，见 baseRuleProviders.baidu）
+'RULE-SET,taobao,直连',
+// 淘宝（自建规则集，见 baseRuleProviders.taobao）
+'RULE-SET,jingdong,直连',
+// 京东（自建规则集，见 baseRuleProviders.jingdong）
+'RULE-SET,eleme,直连',
+// 饿了么（自建规则集，见 baseRuleProviders.eleme）
+'RULE-SET,didi,直连',
+// 滴滴（自建规则集，见 baseRuleProviders.didi）
+'RULE-SET,alipay,直连',
+// 支付宝（自建规则集，见 baseRuleProviders.alipay）
+'RULE-SET,12306,直连',
+// 12306（自建规则集，见 baseRuleProviders.12306）
+'RULE-SET,neteasemusic,直连',
+// 网易云音乐（自建规则集，见 baseRuleProviders.neteasemusic）
 'DOMAIN,fsend.cn,直连', 'DOMAIN,international-gfe.download.nvidia.com,直连', 'DOMAIN-SUFFIX,ctaiot.com,直连'];
 
 // 此处添加自定义节点，填入下方[]内（可选，留空则不生成“自建节点”策略组）
@@ -346,6 +368,97 @@ var baseRuleProviders = {
     interval: 86400,
     url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/WeCom.yaml',
     path: './ruleset/wecom.yaml'
+  },
+  // 国内常用软件（自建规则集，Sunny-qwe/modules/*.yaml，classical + yaml）：
+  // 每份文件只含该应用在 blackmatrix7 规则里、且未被 geolocation-cn 覆盖的域名
+  // （主域名已被 RULE-SET,geolocation-cn,直连 覆盖，不重复收录）；淘宝无 bm7 文件，为自建 5 条。
+  kuaishou: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/KuaiShou.yaml',
+    path: './ruleset/kuaishou.yaml'
+  },
+  bilibili: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/BiliBili.yaml',
+    path: './ruleset/bilibili.yaml'
+  },
+  wechat: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/WeChat.yaml',
+    path: './ruleset/wechat.yaml'
+  },
+  baidu: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/Baidu.yaml',
+    path: './ruleset/baidu.yaml'
+  },
+  taobao: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/Taobao.yaml',
+    path: './ruleset/taobao.yaml'
+  },
+  jingdong: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/JingDong.yaml',
+    path: './ruleset/jingdong.yaml'
+  },
+  eleme: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/Eleme.yaml',
+    path: './ruleset/eleme.yaml'
+  },
+  didi: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/DiDi.yaml',
+    path: './ruleset/didi.yaml'
+  },
+  alipay: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/AliPay.yaml',
+    path: './ruleset/alipay.yaml'
+  },
+  '12306': {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/12306.yaml',
+    path: './ruleset/12306.yaml'
+  },
+  neteasemusic: {
+    type: 'http',
+    behavior: 'classical',
+    format: 'yaml',
+    interval: 86400,
+    url: 'https://raw.githubusercontent.com/Sunny-qwe/modules/main/NetEaseMusic.yaml',
+    path: './ruleset/neteasemusic.yaml'
   },
   'geolocation-cn': _objectSpread(_objectSpread({}, ruleProviderCommonDomain), {}, {
     url: "".concat(ruleSetBaseUrl, "geosite/geolocation-cn.mrs"),
