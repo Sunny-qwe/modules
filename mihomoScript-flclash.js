@@ -951,7 +951,7 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: "".concat(iconBaseUrl, "China.svg"),
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/WeCom.png',
   rules: ['RULE-SET,wecom,企业微信']
 }, {
   name: '快手',
@@ -1000,7 +1000,7 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: "".concat(iconBaseUrl, "China.svg"),
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/Eleme.png',
   rules: ['RULE-SET,eleme,饿了么']
 }, {
   name: '滴滴',
@@ -1021,7 +1021,7 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: "".concat(iconBaseUrl, "China.svg"),
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/12306.png',
   rules: ['RULE-SET,12306,12306']
 }, {
   name: '网易云音乐',
@@ -1063,7 +1063,7 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: "".concat(iconBaseUrl, "China.svg"),
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/Pinduoduo.png',
   rules: ['RULE-SET,pinduoduo,拼多多']
 }, {
   name: '美团',
@@ -1077,7 +1077,7 @@ var serviceConfigs = [].concat(_toConsumableArray(baseGroups), [{
   baseOption: selectBaseOption,
   direct: true,
   defaultSelected: '直连',
-  icon: "".concat(iconBaseUrl, "China.svg"),
+  icon: 'https://cdn.jsdelivr.net/gh/Sunny-qwe/modules@main/icons/QQMusic.png',
   rules: ['RULE-SET,qqmusic,QQ音乐']
 }], _toConsumableArray(regionServiceConfigs));
 
