@@ -1,0 +1,12 @@
+#!name=QQ浏览器去开屏广告
+#!desc=拦截 QQ 浏览器开屏广告素材与上报（cdn.nfa.qq.com / report.nfa.qq.com）。基于 2026-12-15 抓包：开屏视频素材走 cdn.nfa.qq.com/gmaster_prod，广告配置经 pbprx.qq.com 加密下发无法脚本改写，故直接拒绝素材域名。装后需杀掉 QQ 浏览器重开；若仍显示旧广告，清一次 QQ 浏览器缓存（设置-清除浏览数据）再试。
+#!author=Sunny-qwe
+#!category=去广告
+
+[Rule]
+DOMAIN,cdn.nfa.qq.com,REJECT
+DOMAIN,report.nfa.qq.com,REJECT
+DOMAIN-SUFFIX,nfa.qq.com,REJECT
+
+[MITM]
+hostname = %APPEND% cdn.nfa.qq.com, report.nfa.qq.com
